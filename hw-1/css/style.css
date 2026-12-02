@@ -965,6 +965,102 @@ button {
     border-color: var(--color-accent);
 }
 
+/* Прогнозы болельщиков: данные собственного backend */
+
+.predictions {
+    margin-top: 22px;
+}
+
+.prediction-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+.prediction-form__field {
+    display: flex;
+    flex: 1 1 140px;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.prediction-form__scores {
+    display: flex;
+    flex: 1 1 230px;
+    min-width: 0;
+    gap: 12px;
+    border: 0;
+}
+
+.prediction-form__scores legend {
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.prediction-form__scores .prediction-form__field {
+    flex-basis: 80px;
+}
+
+.prediction-form__submit {
+    min-height: 42px;
+    border: 0;
+    cursor: pointer;
+}
+
+.prediction-form__submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.predictions__status {
+    margin: 18px 0;
+    color: var(--color-green);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.predictions__status--error {
+    color: var(--color-accent);
+}
+
+.predictions__subtitle {
+    margin-top: 24px;
+    font-size: 16px;
+}
+
+.predictions__list {
+    list-style: none;
+}
+
+.prediction {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.prediction__name {
+    flex: 1 1 120px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.prediction__score {
+    white-space: nowrap;
+}
+
+.prediction__time {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
 /* Планшеты */
 
 @media (max-width: 1100px) {

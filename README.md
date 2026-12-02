@@ -11,6 +11,7 @@
 | №1. HTML и CSS | Пять адаптивных экранов, семантическая разметка, CSS-переменные, Flexbox и Grid | [Версия в main](https://github.com/salomadoma/web_programming_homework/tree/main/hw-1) |
 | №2. JavaScript | Динамическая отрисовка DOM, массивы и объекты, поиск, фильтры, обработка событий и ES-модули | [Ветка hw-2](https://github.com/salomadoma/web_programming_homework/tree/hw-2/hw-1) |
 | №3. Браузерное API | Сохранение избранных матчей через Local Storage API, восстановление выбора, синхронизация вкладок и обработка ошибок | [Ветка hw-3](https://github.com/salomadoma/web_programming_homework/tree/hw-3/hw-1) |
+| №5. Backend API | Собственный сервер Node.js, GET матчей и прогнозов, POST прогноза счёта, сохранение в JSON-файл | [Ветка hw-5](https://github.com/salomadoma/web_programming_homework/tree/hw-5) |
 
 Обсуждение и проверка изменений проходят через [Pull Requests](https://github.com/salomadoma/web_programming_homework/pulls).
 
@@ -23,7 +24,7 @@
 - [Обзор](./hw-1/index.html) — главный экран, последние результаты, топ команд и избранные матчи.
 - [Матчи](./hw-1/matches.html) — список игр с фильтрами «Вчера», «Сегодня», «Завтра» и «Все».
 - [Турнирная таблица](./hw-1/standings.html) — положение команд и поиск по названию.
-- [Центр матча](./hw-1/match.html) — счет, события, статистика и добавление в избранное.
+- [Центр матча](./hw-1/match.html) — счет, события, статистика, избранное и прогнозы болельщиков с сохранением на сервере.
 - [Игроки](./hw-1/players.html) — карточки футболистов и поиск по имени или клубу.
 
 Для просмотра самого приложения запустите проект локально по инструкции ниже.
@@ -53,11 +54,20 @@
 
 ## Технологии и структура
 
-HTML5, CSS3, Flexbox, Grid, JavaScript, ES-модули и Local Storage API. 
+HTML5, CSS3, Flexbox, Grid, JavaScript, ES-модули, Local Storage API, Fetch API и Node.js.
+
+Для ДЗ №5 добавлены `backend/server.js` (HTTP-сервер), `backend/predictions.js` (работа с данными) и клиентские модули `hw-1/js/api.js`, `hw-1/js/predictions.js`. Описание маршрутов: [backend/README.md](./backend/README.md).
 
 ```text
 web_programming_homework/
 ├── README.md
+├── package.json            # Команды npm start и npm test
+├── backend/
+│   ├── server.js           # HTTP-сервер и маршруты API
+│   ├── predictions.js      # Проверка и сохранение прогнозов
+│   ├── README.md           # Документация API
+│   └── tests/
+│       └── api.test.js
 ├── certificate-1/           # Первый сертификат
 ├── certificate-2/           # Второй сертификат
 └── hw-1/
@@ -75,7 +85,9 @@ web_programming_homework/
     │   ├── ui.js            # Создание DOM-элементов
     │   ├── app.js           # Запуск страниц и обработка событий
     │   ├── storage.js       # Работа с Local Storage API
-    │   └── favorites.js     # Управление избранными матчами
+    │   ├── favorites.js     # Управление избранными матчами
+    │   ├── api.js           # Запросы к серверу
+    │   └── predictions.js   # Форма и список прогнозов
     └── tests/
         └── storage.test.mjs
 ```
@@ -87,13 +99,21 @@ web_programming_homework/
    ```sh
    git clone https://github.com/salomadoma/web_programming_homework.git
    cd web_programming_homework
-   git switch hw-3
+   git switch hw-5
    ```
 
-2. Откройте папку репозитория в VS Code.
-3. Установите расширение **Live Server**.
-4. Нажмите правой кнопкой на `hw-1/index.html` и выберите **Open with Live Server**.
-5. Переходите между экранами через меню приложения.
+2. Откройте папку репозитория в VS Code. Нужен Node.js 22 или новее.
+3. В терминале из корня репозитория выполните `npm start`. Устанавливать зависимости командой `npm install` не требуется.
+4. Откройте http://127.0.0.1:3000 и перейдите на страницу «Матч» для проверки API. Сервер сам отдаёт и сайт, и API; Live Server для этой версии не нужен.
+5. Для запуска тестов выполните `npm test`. Остановка сервера — `Ctrl + C`.
+
+## ДЗ №5 — Backend API
+
+На странице «Матч» можно отправить прогноз счёта и увидеть прогнозы других болельщиков. GET `/api/matches` и GET `/api/predictions` получают данные с собственного сервера, POST `/api/predictions` сохраняет новый прогноз. Полученные данные отображаются на странице.
+
+Прогнозы хранятся в `backend/data/predictions.json` и сохраняются после перезапуска сервера. Файл создаётся автоматически и исключён из Git. Есть проверка данных на сервере, сообщения о загрузке и ошибках, блокировка повторной отправки и кнопка повторной загрузки списка.
+
+Подробная инструкция и примеры JSON: [документация backend](./backend/README.md).
 
 ## Проверка сохранения избранного
 
