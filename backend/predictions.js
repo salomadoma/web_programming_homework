@@ -31,14 +31,12 @@ export function createPredictionStore(filePath) {
             }
             return data;
         } catch (error) {
-            // На первом запуске файл ещё не создан. Повреждённый файл не перезаписываем.
             if (error.code === "ENOENT") return [];
             throw error;
         }
     }
 
     function add(data) {
-        // Записи выполняются по очереди: одновременные запросы не теряют данные.
         const operation = writeQueue.then(async () => {
             const predictions = await read();
             const prediction = {
