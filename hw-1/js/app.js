@@ -8,6 +8,7 @@ import {
     renderTimeline,
 } from "./ui.js";
 import { leagues } from "./data.js";
+import { initPredictions } from "./predictions.js";
 
 function initDashboard() {
     const recentMatches = document.querySelector('[data-js="recent-matches"]');
@@ -92,6 +93,7 @@ function initMatch() {
     const timeline = document.querySelector('[data-js="timeline"]');
     if (!timeline) return;
     renderTimeline(timeline, matchEvents);
+    initPredictions();
 }
 
 function initPlayers() {

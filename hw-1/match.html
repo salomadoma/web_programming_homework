@@ -184,6 +184,38 @@
             </aside>
         </div>
 
+        <section class="card predictions" aria-labelledby="predictions-title" data-js="predictions">
+            <div class="section-heading">
+                <h2 class="section-heading__title" id="predictions-title">Прогнозы болельщиков</h2>
+                <button class="favorite-toggle" type="button" data-js="reload-predictions">Обновить список</button>
+            </div>
+            <p class="page-description">Как закончится матч? Оставьте свой прогноз и сравните его с прогнозами других болельщиков.</p>
+
+            <form class="prediction-form">
+                <div class="prediction-form__field">
+                    <label for="prediction-name">Ваше имя</label>
+                    <input class="search-form__input" id="prediction-name" name="name" type="text" minlength="2" maxlength="40" autocomplete="given-name" placeholder="Например, Семён" required>
+                </div>
+                <fieldset class="prediction-form__scores">
+                    <legend>Ваш прогноз счёта</legend>
+                    <div class="prediction-form__field">
+                        <label for="prediction-home" data-js="prediction-home">Arsenal</label>
+                        <input class="search-form__input" id="prediction-home" name="homeScore" type="number" min="0" max="30" step="1" inputmode="numeric" placeholder="0" required>
+                    </div>
+                    <div class="prediction-form__field">
+                        <label for="prediction-away" data-js="prediction-away">Liverpool</label>
+                        <input class="search-form__input" id="prediction-away" name="awayScore" type="number" min="0" max="30" step="1" inputmode="numeric" placeholder="0" required>
+                    </div>
+                </fieldset>
+                <button class="button prediction-form__submit" type="submit" disabled>Отправить прогноз</button>
+            </form>
+
+            <p class="predictions__status" role="status" aria-live="polite" data-js="predictions-status">Загружаем прогнозы…</p>
+            <h3 class="predictions__subtitle">Последние 10 прогнозов</h3>
+            <p class="search-form__message" data-js="predictions-count"></p>
+            <ul class="predictions__list" data-js="predictions-list"></ul>
+        </section>
+
         <footer class="footer">
             KickBoard · Страница матча
         </footer>

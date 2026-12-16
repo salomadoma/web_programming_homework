@@ -1,0 +1,14 @@
+{
+  "name": "kickboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Учебный футбольный дашборд с API прогнозов",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node --test backend/tests/api.test.js hw-1/tests/storage.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
