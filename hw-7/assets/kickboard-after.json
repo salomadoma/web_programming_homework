@@ -1,0 +1,180 @@
+{
+  "checkedAt": "2026-12-23T14:45:29.314Z",
+  "method": "Node.js: actual initMatches with button and rendering adapters",
+  "markup": "hw-1/matches.html",
+  "script": "hw-1/js/app.js",
+  "results": [
+    {
+      "step": "initial",
+      "states": [
+        {
+          "text": "Вчера",
+          "filter": "yesterday",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Сегодня",
+          "filter": "today",
+          "pressed": "true",
+          "active": true
+        },
+        {
+          "text": "Завтра",
+          "filter": "tomorrow",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Все",
+          "filter": "all",
+          "pressed": "false",
+          "active": false
+        }
+      ],
+      "renderedMatchIds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "step": "click yesterday",
+      "states": [
+        {
+          "text": "Вчера",
+          "filter": "yesterday",
+          "pressed": "true",
+          "active": true
+        },
+        {
+          "text": "Сегодня",
+          "filter": "today",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Завтра",
+          "filter": "tomorrow",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Все",
+          "filter": "all",
+          "pressed": "false",
+          "active": false
+        }
+      ],
+      "renderedMatchIds": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "step": "click today",
+      "states": [
+        {
+          "text": "Вчера",
+          "filter": "yesterday",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Сегодня",
+          "filter": "today",
+          "pressed": "true",
+          "active": true
+        },
+        {
+          "text": "Завтра",
+          "filter": "tomorrow",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Все",
+          "filter": "all",
+          "pressed": "false",
+          "active": false
+        }
+      ],
+      "renderedMatchIds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "step": "click tomorrow",
+      "states": [
+        {
+          "text": "Вчера",
+          "filter": "yesterday",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Сегодня",
+          "filter": "today",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Завтра",
+          "filter": "tomorrow",
+          "pressed": "true",
+          "active": true
+        },
+        {
+          "text": "Все",
+          "filter": "all",
+          "pressed": "false",
+          "active": false
+        }
+      ],
+      "renderedMatchIds": [
+        4
+      ]
+    },
+    {
+      "step": "click all",
+      "states": [
+        {
+          "text": "Вчера",
+          "filter": "yesterday",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Сегодня",
+          "filter": "today",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Завтра",
+          "filter": "tomorrow",
+          "pressed": "false",
+          "active": false
+        },
+        {
+          "text": "Все",
+          "filter": "all",
+          "pressed": "true",
+          "active": true
+        }
+      ],
+      "renderedMatchIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "url": "https://news.ycombinator.com/",
+  "capturedAt": "2026-12-23T11:13:56.384Z",
+  "examples": [
+    {
+      "ancestors": [
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "score",
+          "id": "score_51019176",
+          "tag": "SPAN"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "subline",
+          "id": "",
+          "tag": "SPAN"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "subtext",
+          "id": "",
+          "tag": "TD"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TR"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TBODY"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TABLE"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TD"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "bigbox",
+          "tag": "TR"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TBODY"
+        },
+        {
+          "bg": "rgb(246, 246, 239)",
+          "class": "",
+          "id": "hnmain",
+          "tag": "TABLE"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "CENTER"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "HTML"
+        }
+      ],
+      "class": "score",
+      "color": "rgb(130, 130, 130)",
+      "rect": {
+        "bottom": 72,
+        "height": 11,
+        "left": 137.484375,
+        "right": 187.046875,
+        "top": 61,
+        "width": 49.5625,
+        "x": 137.484375,
+        "y": 61
+      },
+      "size": "9.33333px",
+      "tag": "SPAN",
+      "text": "183 points",
+      "weight": "400"
+    },
+    {
+      "ancestors": [
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "A"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "subline",
+          "id": "",
+          "tag": "SPAN"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "subtext",
+          "id": "",
+          "tag": "TD"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TR"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TBODY"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TABLE"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TD"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "bigbox",
+          "tag": "TR"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "TBODY"
+        },
+        {
+          "bg": "rgb(246, 246, 239)",
+          "class": "",
+          "id": "hnmain",
+          "tag": "TABLE"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "CENTER"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "bg": "rgba(0, 0, 0, 0)",
+          "class": "",
+          "id": "",
+          "tag": "HTML"
+        }
+      ],
+      "class": "",
+      "color": "rgb(130, 130, 130)",
+      "rect": {
+        "bottom": 72,
+        "height": 11,
+        "left": 306.5625,
+        "right": 370.390625,
+        "top": 61,
+        "width": 63.828125,
+        "x": 306.5625,
+        "y": 61
+      },
+      "size": "9.33333px",
+      "tag": "A",
+      "text": "40 comments",
+      "weight": "400"
+    }
+  ],
+  "cssRules": [
+    ".subtext td { font-family: Verdana, Geneva, sans-serif; font-size: 7pt; color: rgb(130, 130, 130); }",
+    ".subtext { font-family: Verdana, Geneva, sans-serif; font-size: 7pt; color: rgb(130, 130, 130); }",
+    ".subtext a:link, .subtext a:visited { color: rgb(130, 130, 130); }",
+    ".subtext a:hover { text-decoration: underline; }",
+    ".comhead a:link, .subtext a:visited { color: rgb(130, 130, 130); }"
+  ]
+}

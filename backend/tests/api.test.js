@@ -1,8 +1,10 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createApp } from "../server.js";
 
 let directory;
@@ -46,6 +48,13 @@ test("GET возвращает матчи и пустое хранилище п�
     assert.ok(data.matches.find((match) => match.id === 8 && match.home.name === "Arsenal"));
     const predictions = await fetch(`${base}/api/predictions?matchId=8`);
     assert.deepEqual(await predictions.json(), { predictions: [] });
+});
+
+test("health check доступен для проверки хостингом", async () => {
+    const response = await fetch(`${base}/api/health`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { status: "ok" });
+    assert.equal((await fetch(`${base}/api/health`, { method: "POST" })).status, 405);
 });
 
 test("POST сохраняет прогноз, GET читает его с сервера", async () => {
@@ -107,6 +116,47 @@ test("данные остаются после перезапуска серве
     await start();
     const { predictions } = await (await fetch(`${base}/api/predictions?matchId=8`)).json();
     assert.equal(predictions.length, 11);
+});
+
+test("запуск для хостинга использует HOST, PORT и DATA_FILE", async (context) => {
+    const deployedFile = join(directory, "deployed", "predictions.json");
+    const child = spawn(process.execPath, ["backend/server.js"], {
+        cwd: fileURLToPath(new URL("../../", import.meta.url)),
+        env: { ...process.env, VERCEL: "", SUPABASE_URL: "", SUPABASE_SECRET_KEY: "", HOST: "0.0.0.0", PORT: "0", DATA_FILE: deployedFile },
+        windowsHide: true,
+        stdio: ["ignore", "pipe", "pipe"],
+    });
+    context.after(async () => {
+        if (child.exitCode !== null || child.signalCode !== null) return;
+        const closed = new Promise((resolve) => child.once("exit", resolve));
+        child.kill();
+        await closed;
+    });
+
+    const deployedPort = await new Promise((resolvePort, reject) => {
+        const timeout = setTimeout(() => reject(new Error("Server startup timed out")), 10000);
+        let output = "";
+        child.once("error", (error) => { clearTimeout(timeout); reject(error); });
+        child.once("exit", () => { clearTimeout(timeout); reject(new Error("Server exited before startup")); });
+        child.stdout.on("data", (chunk) => {
+            output += chunk.toString();
+            const match = output.match(/0\.0\.0\.0:(\d+)/);
+            if (match) {
+                clearTimeout(timeout);
+                resolvePort(Number(match[1]));
+            }
+        });
+    });
+    const deployedBase = `http://127.0.0.1:${deployedPort}`;
+    assert.deepEqual(await (await fetch(`${deployedBase}/api/health`)).json(), { status: "ok" });
+    assert.equal((await fetch(`${deployedBase}/`)).status, 200);
+    const response = await fetch(`${deployedBase}/api/predictions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(valid),
+    });
+    assert.equal(response.status, 201);
+    assert.equal(JSON.parse(await readFile(deployedFile, "utf8"))[0].name, valid.name);
 });
 
 test("повреждённое хранилище возвращает 500 и не перезаписывается", async () => {

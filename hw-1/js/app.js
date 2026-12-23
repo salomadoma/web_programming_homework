@@ -30,6 +30,11 @@ function initMatches() {
     if (!container || buttons.length === 0) return;
 
     const applyFilter = (filter) => {
+        buttons.forEach((button) => {
+            const selected = button.dataset.matchFilter === filter;
+            button.classList.toggle("filter--active", selected);
+            button.setAttribute("aria-pressed", String(selected));
+        });
         const filteredMatches = filter === "all"
             ? matches
             : matches.filter((match) => match.day === filter);
@@ -40,8 +45,6 @@ function initMatches() {
 
     buttons.forEach((button) => {
         button.addEventListener("click", () => {
-            buttons.forEach((item) => item.classList.remove("filter--active"));
-            button.classList.add("filter--active");
             applyFilter(button.dataset.matchFilter);
         });
     });

@@ -81,11 +81,11 @@
             Следите за ближайшими играми и результатами завершённых матчей.
         </p>
 
-        <div class="filters" aria-label="Выбор даты">
-            <button class="filter" type="button" data-match-filter="yesterday">Вчера</button>
-            <button class="filter filter--active" type="button" data-match-filter="today">Сегодня</button>
-            <button class="filter" type="button" data-match-filter="tomorrow">Завтра</button>
-            <button class="filter" type="button" data-match-filter="all">Все</button>
+        <div class="filters" role="group" aria-label="Выбор даты">
+            <button class="filter" type="button" data-match-filter="yesterday" aria-pressed="false">Вчера</button>
+            <button class="filter filter--active" type="button" data-match-filter="today" aria-pressed="true">Сегодня</button>
+            <button class="filter" type="button" data-match-filter="tomorrow" aria-pressed="false">Завтра</button>
+            <button class="filter" type="button" data-match-filter="all" aria-pressed="false">Все</button>
         </div>
 
         <div data-js="matches-list"></div>
