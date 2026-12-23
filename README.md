@@ -12,6 +12,7 @@
 | №2. JavaScript | Динамическая отрисовка DOM, массивы и объекты, поиск, фильтры, обработка событий и ES-модули | [Ветка hw-2](https://github.com/salomadoma/web_programming_homework/tree/hw-2/hw-1) |
 | №3. Браузерное API | Сохранение избранных матчей через Local Storage API, восстановление выбора, синхронизация вкладок и обработка ошибок | [Ветка hw-3](https://github.com/salomadoma/web_programming_homework/tree/hw-3/hw-1) |
 | №5. Backend API | Собственный сервер Node.js, GET матчей и прогнозов, POST прогноза счёта, сохранение в JSON-файл | [Ветка hw-5](https://github.com/salomadoma/web_programming_homework/tree/hw-5) |
+| №6. Деплой | Vercel Functions, бесплатная база Supabase, постоянное хранение прогнозов | [Инструкция публикации](./DEPLOY.md) |
 
 Обсуждение и проверка изменений проходят через [Pull Requests](https://github.com/salomadoma/web_programming_homework/pulls).
 
@@ -54,7 +55,7 @@
 
 ## Технологии и структура
 
-HTML5, CSS3, Flexbox, Grid, JavaScript, ES-модули, Local Storage API, Fetch API и Node.js.
+HTML5, CSS3, Flexbox, Grid, JavaScript, ES-модули, Local Storage API, Fetch API, Node.js, Vercel Functions и PostgreSQL (Supabase).
 
 Для ДЗ №5 добавлены `backend/server.js` (HTTP-сервер), `backend/predictions.js` (работа с данными) и клиентские модули `hw-1/js/api.js`, `hw-1/js/predictions.js`. Описание маршрутов: [backend/README.md](./backend/README.md).
 
@@ -62,8 +63,16 @@ HTML5, CSS3, Flexbox, Grid, JavaScript, ES-модули, Local Storage API, Fetc
 web_programming_homework/
 ├── README.md
 ├── package.json            # Команды npm start и npm test
+├── vercel.json             # Сборка и настройка Vercel Functions
+├── DEPLOY.md               # Пошаговая инструкция публикации
+├── api/                    # Входы серверных функций Vercel
+├── scripts/build.mjs       # Подготовка публичных файлов в dist/
+├── supabase/schema.sql     # Таблица прогнозов для облачной базы
 ├── backend/
-│   ├── server.js           # HTTP-сервер и маршруты API
+│   ├── server.js           # Локальный HTTP-сервер
+│   ├── api.js              # Общие маршруты GET/POST
+│   ├── store.js            # Выбор хранилища
+│   ├── supabase-store.js   # Работа с облачной базой
 │   ├── predictions.js      # Проверка и сохранение прогнозов
 │   ├── README.md           # Документация API
 │   └── tests/
@@ -109,9 +118,9 @@ web_programming_homework/
 
 ## ДЗ №5 — Backend API
 
-На странице «Матч» можно отправить прогноз счёта и увидеть прогнозы других болельщиков. GET `/api/matches` и GET `/api/predictions` получают данные с собственного сервера, POST `/api/predictions` сохраняет новый прогноз. Полученные данные отображаются на странице.
+На странице «Матч» можно отправить прогноз счtта и увидеть прогнозы других болельщиков. GET `/api/matches` и GET `/api/predictions` получают данные с собственного сервера, POST `/api/predictions` сохраняет новый прогноз.
 
-Прогнозы хранятся в `backend/data/predictions.json` и сохраняются после перезапуска сервера. Файл создаётся автоматически и исключён из Git. Есть проверка данных на сервере, сообщения о загрузке и ошибках, блокировка повторной отправки и кнопка повторной загрузки списка.
+Прогнозы хранятся в `backend/data/predictions.json` и сохраняются после перезапуска сервера. Файл создаётся автоматически. Есть проверка данных на сервере, сообщения о загрузке и ошибках, блокировка повторной отправки и кнопка повторной загрузки списка.
 
 Подробная инструкция и примеры JSON: [документация backend](./backend/README.md).
 
@@ -122,6 +131,18 @@ web_programming_homework/
 3. Обновите страницу — список должен сохраниться.
 4. Удалите матч или очистите весь список.
 
+
+## ДЗ №6 — деплой
+
+Подготовлена публикация на **Vercel Hobby** с постоянным хранением прогнозов в **Supabase Free**. Пошаговая инструкция — в [DEPLOY.md](./DEPLOY.md).
+
+`vercel.json` задаёт сборку в `dist/`; `api/` содержит входы серверных функций. Общая логика маршрутов находится в `backend/api.js`, модуль Supabase — в `backend/supabase-store.js`, SQL для создания таблицы — в `supabase/schema.sql`. Фронтенд обращается к тому же `/api/...`, менять адреса запросов не требуется.
+
+В Vercel необходимо задать серверные переменные `SUPABASE_URL` и `SUPABASE_SECRET_KEY`. Без базы облачный API возвращает ошибку, а не сохраняет прогнозы во временные файлы. В обычном локальном режиме `npm.cmd start` продолжает использовать JSON; для подключения к облачной базе локально есть `npm.cmd run start:cloud` с файлом `.env`.
+
+Сборка и тесты: `npm.cmd run build`. Секреты не копируются в публичные файлы. Данные в Supabase переживают повторный деплой Vercel; бесплатная база может приостановиться после недели низкой активности и потребовать Resume project в панели Supabase.
+
+Публичный адрес будет добавлен после создания сервиса и успешной публикации.
 
 ## Сертификаты
 

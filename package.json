@@ -6,9 +6,11 @@
   "description": "Учебный футбольный дашборд с API прогнозов",
   "scripts": {
     "start": "node backend/server.js",
-    "test": "node --test backend/tests/api.test.js hw-1/tests/storage.test.mjs"
+    "test": "node --test backend/tests/*.test.js hw-1/tests/storage.test.mjs",
+    "build": "npm test && node scripts/build.mjs",
+    "start:cloud": "node --env-file=.env backend/server.js"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22 <25"
   }
 }
