@@ -1,0 +1,30 @@
+{
+  "project": "KickBoard",
+  "page": "https://webprogramminghomework.vercel.app/matches.html",
+  "checkedSource": "hw-1/matches.html and hw-1/js/app.js",
+  "sourceCommit": "evidence from local files before the accessibility fix",
+  "capturedAt": "2026-12-23T14:44:30.453205+00:00",
+  "buttons": [
+    {
+      "class": "filter",
+      "type": "button",
+      "data-match-filter": "yesterday"
+    },
+    {
+      "class": "filter filter--active",
+      "type": "button",
+      "data-match-filter": "today"
+    },
+    {
+      "class": "filter",
+      "type": "button",
+      "data-match-filter": "tomorrow"
+    },
+    {
+      "class": "filter",
+      "type": "button",
+      "data-match-filter": "all"
+    }
+  ],
+  "handler": "function initMatches() {\n    const container = document.querySelector('[data-js=\"matches-list\"]');\n    const buttons = document.querySelectorAll(\"[data-match-filter]\");\n    if (!container || buttons.length === 0) return;\n\n    const applyFilter = (filter) => {\n        const filteredMatches = filter === \"all\"\n            ? matches\n            : matches.filter((match) => match.day === filter);\n\n        renderMatchGroups(container, filteredMatches, { withFavorites: true });\n        refreshFavorites();\n    };\n\n    buttons.forEach((button) => {\n        button.addEventListener(\"click\", () => {\n            buttons.forEach((item) => item.classList.remove(\"filter--active\"));\n            button.classList.add(\"filter--active\");\n            applyFilter(button.dataset.matchFilter);\n        });\n    });\n\n    applyFilter(\"today\");\n}"
+}

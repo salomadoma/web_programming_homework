@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ДЗ №7 — Hacker News и KickBoard</title>
+    <style>
+        :root { --ink:#18212b; --muted:#485568; --page:#f4f6f8; --focus:#005a9c; --accent:#b33526; }
+        * { box-sizing:border-box; }
+        body { margin:0; color:var(--ink); background:var(--page); font:1rem/1.6 system-ui,sans-serif; }
+        .report { max-width:72rem; margin:0 auto; padding:2rem 1.25rem; }
+        .report__title { margin:0 0 .75rem; font-size:clamp(1.7rem,4vw,2.4rem); line-height:1.2; }
+        .report__intro { color:var(--muted); }
+        .comparison { display:flex; flex-wrap:wrap; gap:1rem; margin:1.5rem 0; }
+        .example { flex:1 1 24rem; min-width:0; padding:1.5rem; border:1px solid #c9d1da; border-radius:.75rem; background:white; }
+        .example__title { margin:0 0 1rem; font-size:1.5rem; }
+        .example__heading { font-size:1.05rem; margin:1.3rem 0 .5rem; }
+        .sample { padding:1rem; background:#f6f6ef; border-radius:.3rem; }
+        .sample__heading { margin:0 0 .25rem; font:bold .95rem/1.4 Verdana,Geneva,sans-serif; }
+        .sample__meta { margin:0; font:7pt/1.5 Verdana,Geneva,sans-serif; }
+        .sample__meta--before { color:#828282; }
+        .sample__meta--after { color:#595959; }
+        .filters { display:flex; flex-wrap:wrap; gap:.5rem; }
+        .filter { padding:.65rem .8rem; color:#485568; background:white; border:1px solid #c9d1da; border-radius:1.5rem; font:inherit; font-size:.9rem; cursor:pointer; }
+        .filter--active { color:white; background:var(--accent); border-color:var(--accent); }
+        .filter:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+        .result { min-height:1.5rem; color:var(--muted); font-size:.9rem; }
+        code { overflow-wrap:anywhere; }
+        a { color:var(--focus); }
+        a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+    </style>
+</head>
+<body>
+<main class="report">
+    <h1 class="report__title">ДЗ №7. Доступность</h1>
+    <p class="report__intro">Два примера: контраст текста на Hacker News и состояние фильтров в KickBoard. Нажмите на фильтры, чтобы сравнить разметку кнопок.</p>
+    <div class="comparison">
+        <section class="example" aria-labelledby="before-title">
+            <h2 class="example__title" id="before-title">До исправления</h2>
+            <h3 class="example__heading">Hacker News: светлый текст</h3>
+            <div class="sample" lang="en">
+                <p class="sample__heading">Example publication</p>
+                <p class="sample__meta sample__meta--before">183 points by author | 40 comments</p>
+            </div>
+            <p><code>#828282</code> на <code>#F6F6EF</code>: <strong>3,54:1</strong>.</p>
+            <h3 class="example__heading">KickBoard: выбор только по цвету</h3>
+            <div class="filters" data-example="before">
+                <button class="filter" type="button" data-filter="yesterday">Вчера</button>
+                <button class="filter filter--active" type="button" data-filter="today">Сегодня</button>
+                <button class="filter" type="button" data-filter="tomorrow">Завтра</button>
+                <button class="filter" type="button" data-filter="all">Все</button>
+            </div>
+            <p class="result">Выбран фильтр: Сегодня</p>
+        </section>
+        <section class="example" aria-labelledby="after-title">
+            <h2 class="example__title" id="after-title">После исправления</h2>
+            <h3 class="example__heading">Hacker News: текст темнее</h3>
+            <div class="sample" lang="en">
+                <p class="sample__heading">Example publication</p>
+                <p class="sample__meta sample__meta--after">183 points by author | 40 comments</p>
+            </div>
+            <p><code>#595959</code> на <code>#F6F6EF</code>: <strong>6,45:1</strong>.</p>
+            <h3 class="example__heading">KickBoard: добавлен aria-pressed</h3>
+            <div class="filters" role="group" aria-label="Выбор даты" data-example="after">
+                <button class="filter" type="button" data-filter="yesterday" aria-pressed="false">Вчера</button>
+                <button class="filter filter--active" type="button" data-filter="today" aria-pressed="true">Сегодня</button>
+                <button class="filter" type="button" data-filter="tomorrow" aria-pressed="false">Завтра</button>
+                <button class="filter" type="button" data-filter="all" aria-pressed="false">Все</button>
+            </div>
+            <p class="result">Выбран фильтр: Сегодня; aria-pressed: true</p>
+        </section>
+    </div>
+    <p><a href="https://webprogramminghomework.vercel.app/matches.html">Открыть KickBoard</a> · <a href="https://news.ycombinator.com/">Открыть Hacker News</a></p>
+</main>
+<script>
+    document.querySelectorAll("[data-example]").forEach((group) => {
+        const buttons = group.querySelectorAll("button");
+        buttons.forEach((button) => {
+            button.addEventListener("click", () => {
+                buttons.forEach((item) => {
+                    const selected = item === button;
+                    item.classList.toggle("filter--active", selected);
+                    if (group.dataset.example === "after") item.setAttribute("aria-pressed", String(selected));
+                });
+                group.nextElementSibling.textContent = "Выбран фильтр: " + button.textContent
+                    + (group.dataset.example === "after" ? "; aria-pressed: true" : "");
+            });
+        });
+    });
+</script>
+</body>
+</html>
